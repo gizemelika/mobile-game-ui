@@ -2,15 +2,8 @@ using UnityEngine;
 
 public class PopupController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void HidePopup()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        transform.parent.gameObject.SetActive(false);
     }
 }
