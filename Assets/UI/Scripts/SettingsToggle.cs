@@ -36,8 +36,14 @@ public class SettingsToggle : MonoBehaviour
     }
 
     private void SaveSetting(bool value)
+{
+    PlayerPrefs.SetInt(Key, value ? 1 : 0);
+    PlayerPrefs.Save();
+
+    if (AudioManager.Instance != null)
     {
-        PlayerPrefs.SetInt(Key, value ? 1 : 0);
-        PlayerPrefs.Save();
+        AudioManager.Instance.ApplySettings();
+        AudioManager.Instance.PlayClick();
     }
+}
 }
