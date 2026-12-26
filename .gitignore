@@ -20,3 +20,7 @@
 
 # macOS files
 .DS_Store
+
+
+# Unity temporary build files
+/.utmp/
