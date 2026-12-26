@@ -46,7 +46,23 @@ public partial class AudioManager : MonoBehaviour
             sfxSource.PlayOneShot(clickClip);
         }
     }
+    private AudioSource soundOffSource;
 
+    public void PlaySoundOffClick()
+    {
+        if (sfxSource == null || clickClip == null)
+            return;
+
+        if (soundOffSource == null)
+        {
+            soundOffSource = gameObject.AddComponent<AudioSource>();
+            soundOffSource.playOnAwake = false;
+            soundOffSource.spatialBlend = 0f;
+        }
+
+        soundOffSource.volume = sfxSource.volume;
+        soundOffSource.PlayOneShot(clickClip);
+    }
     private void OnDestroy()
     {
         if (Instance == this)

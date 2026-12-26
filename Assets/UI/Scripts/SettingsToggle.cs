@@ -39,11 +39,21 @@ public class SettingsToggle : MonoBehaviour
 {
     PlayerPrefs.SetInt(Key, value ? 1 : 0);
     PlayerPrefs.Save();
-
+if (setting == SettingType.Vibration && value)
+{
+    VibrationManager.Vibrate();
+}
     if (AudioManager.Instance != null)
     {
         AudioManager.Instance.ApplySettings();
-        AudioManager.Instance.PlayClick();
+      if (setting == SettingType.Sound && !value)
+{
+    AudioManager.Instance.PlaySoundOffClick();
+}
+else
+{
+    AudioManager.Instance.PlayClick();
+}
     }
 }
 }
